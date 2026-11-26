@@ -1,0 +1,16 @@
+API da etapa anterior · Timeout padrão: 3 s
+> curl.exe -sS -w '\nHTTP %{http_code} | %{time_total}s\n' -X POST http://127.0.0.1:3000/guias
+  -H 'Content-Type: application/json' --data-binary '@events/pedido-lento.json'
+Invoking app.lambda_handler (python3.12)
+Lambda function 'GerarGuiaFunction' is already running
+START RequestId: 16b23781-5998-442b-ab5b-a22fb118f272 Version: $LATEST
+Function 'GerarGuiaFunction' timed out after 3 seconds
+26 Nov 2026 15:35:47,275 [ERROR] (rapid) Invoke failed error=errResetReceived InvokeID=16b23781-5998-442b-ab5b-a22fb118f272
+END RequestId: 16b23781-5998-442b-ab5b-a22fb118f272
+REPORT  Duration: 3000.00 ms	Billed Duration: 3000 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+Invalid lambda response received: Lambda response must be valid json
+2026-11-26 12:35:47 127.0.0.1 - - [26/Nov/2026 12:35:47] "POST /guias HTTP/1.1" 502 -
+{"message":"Internal server error"}
+
+HTTP 502 | 4.134892s

@@ -1,0 +1,84 @@
+> docker compose -f integracao/compose.yaml ps --format json
+api · hemovia-api:local · healthy
+osrm · node:20-bookworm · running
+postgres · postgres:16-alpine · healthy
+> curl.exe -fsS http://127.0.0.1:18081/readyz
+{"status":"UP"}
+> sam build
+Building codeuri: C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\funcao runtime: python3.12 architecture: x86_64 functions: GerarGuiaFunction
+requirements.txt file not found. Continuing the build without dependencies.
+ Running PythonPipBuilder:CopySource
+
+Build Succeeded
+
+Built Artifacts  : .aws-sam\build
+Built Template   : .aws-sam\build\template.yaml
+
+Commands you can use next
+=========================
+[*] Validate SAM template: sam validate
+[*] Invoke Function: sam local invoke
+[*] Test Function in the Cloud: sam sync --stack-name {{stack-name}} --watch
+[*] Deploy: sam deploy --guided
+> sam local start-api --port 3001 --skip-pull-image
+No current session found, using default AWS::AccountId
+Mounting GerarGuiaFunction at http://127.0.0.1:3001/guias [POST]
+You can now browse to the above endpoints to invoke your functions. You do not need to restart/reload SAM CLI while working on your functions, changes will be reflected instantly/automatically. If you used sam build before running local commands, you will need to re-run sam build for the changes to be picked up. You only need to restart SAM CLI if you update your AWS SAM template
+2026-11-26 12:52:19 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:3001
+2026-11-26 12:52:19 Press CTRL+C to quit
+> node integracao/testar.mjs
+=== 1 · Cadastros, malha e estoque no Hemovia ===
+POST /hospitals → HTTP 201
+POST /blood-centers → HTTP 201
+POST /route-graph/nodes → HTTP 201
+POST /route-graph/nodes → HTTP 201
+POST /route-graph/edges → HTTP 201
+Trecho viário cadastrado com resposta do simulador local do OSRM.
+POST /vehicles → HTTP 201
+POST /donations → HTTP 201
+Bolsa registrada no estoque: 67f09614-b457-4dd7-8947-d48af98ee7b7
+POST /donations → HTTP 201
+Bolsa registrada no estoque: 9498aa8f-50a0-446b-8c1e-6aa4f8c3cf1d
+POST /users → HTTP 201
+POST /users → HTTP 201
+=== 2 · Requisição, alocação e transporte ===
+POST /requests → HTTP 201
+Requisição 0b3a78a5-c4f8-4b68-b283-7b50fab47a09 · PENDING
+POST /requests/0b3a78a5-c4f8-4b68-b283-7b50fab47a09/allocate → HTTP 201
+Alocação b5a92019-c394-4ff8-a20f-13305a62cbf9 · ALLOCATED · 2 bolsas
+POST /transports/start → HTTP 201
+Transporte 0be84fcc-e328-4412-8d0a-14cd2434c896 · IN_TRANSIT
+=== 3 · Consulta ao Hemovia e chamada HTTP ao SAM ===
+GET /requests/0b3a78a5-c4f8-4b68-b283-7b50fab47a09 → HTTP 200
+GET /transports/0be84fcc-e328-4412-8d0a-14cd2434c896 → HTTP 200
+POST http://127.0.0.1:3001/guias
+{
+  "requisicaoId": "0b3a78a5-c4f8-4b68-b283-7b50fab47a09",
+  "hospital": "Hospital Escola Recife df363e5c",
+  "bolsas": [
+    "67f09614-b457-4dd7-8947-d48af98ee7b7",
+    "9498aa8f-50a0-446b-8c1e-6aa4f8c3cf1d"
+  ]
+}
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 9ba9104d70b76297e655c518faadea0215ca5d99540d10ffb73ddedd0e957a3d
+START RequestId: 2ee293f0-1f89-4a01-b7f8-80549f0fab24 Version: $LATEST
+END RequestId: 2ee293f0-1f89-4a01-b7f8-80549f0fab24
+REPORT RequestId: 2ee293f0-1f89-4a01-b7f8-80549f0fab24	Init Duration: 0.05 ms	Duration: 219.47 ms	Billed Duration: 220 ms	Memory Size: 128 MB	Max Memory Used: 128 MB
+
+2026-11-26 12:52:22 127.0.0.1 - - [26/Nov/2026 12:52:22] "POST /guias HTTP/1.1" 201 -
+HTTP 201
+{
+  "guia": "G-0b3a78a5-c4f8-4b68-b283-7b50fab47a09",
+  "hospital": "Hospital Escola Recife df363e5c",
+  "bolsas": [
+    "67f09614-b457-4dd7-8947-d48af98ee7b7",
+    "9498aa8f-50a0-446b-8c1e-6aa4f8c3cf1d"
+  ],
+  "invocacaoNesteAmbiente": 1
+}
+PASS · Guia corresponde à requisição, ao hospital e às duas bolsas do transporte.

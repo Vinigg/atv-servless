@@ -1,0 +1,43 @@
+> sam local start-api --warm-containers LAZY --skip-pull-image
+No current session found, using default AWS::AccountId
+Mounting GerarGuiaFunction at http://127.0.0.1:3000/guias [POST]
+You can now browse to the above endpoints to invoke your functions. You do not need to restart/reload SAM CLI while working on your functions, changes will be reflected instantly/automatically. If you used sam build before running local commands, you will need to re-run sam build for the changes to be picked up. You only need to restart SAM CLI if you update your AWS SAM template
+2026-11-26 12:35:36 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:3000
+2026-11-26 12:35:36 Press CTRL+C to quit
+> curl.exe -sS -w '\nHTTP %{http_code} | %{time_total}s\n' -X POST http://127.0.0.1:3000/guias
+  -H 'Content-Type: application/json' --data-binary '@events/pedido-http.json'
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 6373de077a59639a76166df4fbea1934eff48eb76ca443873793a85d80be1ae9
+START RequestId: 7f47cb88-46ba-42d1-ba50-9da0ac6c1309 Version: $LATEST
+END RequestId: 7f47cb88-46ba-42d1-ba50-9da0ac6c1309
+REPORT  Init Duration: 0.03 ms	Duration: 61.03 ms	Billed Duration: 62 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+2026-11-26 12:35:38 127.0.0.1 - - [26/Nov/2026 12:35:38] "POST /guias HTTP/1.1" 201 -
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+HTTP 201 | 1.463938s
+> curl.exe -sS -w '\nHTTP %{http_code} | %{time_total}s\n' -X POST http://127.0.0.1:3000/guias
+  -H 'Content-Type: application/json' --data-binary '@events/pedido-http.json'
+Invoking app.lambda_handler (python3.12)
+Lambda function 'GerarGuiaFunction' is already running
+START RequestId: 475709ba-7354-4ce1-b22f-97e8cedc4561 Version: $LATEST
+END RequestId: 475709ba-7354-4ce1-b22f-97e8cedc4561
+REPORT  Duration: 1.56 ms	Billed Duration: 2 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+2026-11-26 12:35:39 127.0.0.1 - - [26/Nov/2026 12:35:39] "POST /guias HTTP/1.1" 201 -
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 2}
+HTTP 201 | 1.036556s
+> curl.exe -sS -w '\nHTTP %{http_code} | %{time_total}s\n' -X POST http://127.0.0.1:3000/guias
+  -H 'Content-Type: application/json' --data-binary '@events/pedido-http.json'
+Invoking app.lambda_handler (python3.12)
+Lambda function 'GerarGuiaFunction' is already running
+START RequestId: a496758b-462c-4bf8-905f-d251c00a8868 Version: $LATEST
+END RequestId: a496758b-462c-4bf8-905f-d251c00a8868
+REPORT  Duration: 1.19 ms	Billed Duration: 2 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+2026-11-26 12:35:40 127.0.0.1 - - [26/Nov/2026 12:35:40] "POST /guias HTTP/1.1" 201 -
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 3}
+HTTP 201 | 1.034599s

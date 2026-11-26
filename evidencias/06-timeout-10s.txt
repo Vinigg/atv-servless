@@ -1,0 +1,37 @@
+> sam build --parameter-overrides TempoLimite=10
+Building codeuri: C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\funcao runtime: python3.12 architecture: x86_64 functions: GerarGuiaFunction
+requirements.txt file not found. Continuing the build without dependencies.
+ Running PythonPipBuilder:CopySource
+
+Build Succeeded
+
+Built Artifacts  : .aws-sam\build
+Built Template   : .aws-sam\build\template.yaml
+
+Commands you can use next
+=========================
+[*] Validate SAM template: sam validate
+[*] Invoke Function: sam local invoke
+[*] Test Function in the Cloud: sam sync --stack-name {{stack-name}} --watch
+[*] Deploy: sam deploy --guided
+> sam local start-api --parameter-overrides TempoLimite=10 --skip-pull-image
+No current session found, using default AWS::AccountId
+Mounting GerarGuiaFunction at http://127.0.0.1:3000/guias [POST]
+You can now browse to the above endpoints to invoke your functions. You do not need to restart/reload SAM CLI while working on your functions, changes will be reflected instantly/automatically. If you used sam build before running local commands, you will need to re-run sam build for the changes to be picked up. You only need to restart SAM CLI if you update your AWS SAM template
+2026-11-26 12:35:53 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:3000
+2026-11-26 12:35:53 Press CTRL+C to quit
+> curl.exe -sS -w '\nHTTP %{http_code} | %{time_total}s\n' -X POST http://127.0.0.1:3000/guias
+  -H 'Content-Type: application/json' --data-binary '@events/pedido-lento.json'
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: f888323151b1c245be7a00b55c19690436ccc5136a4115557481f341d768be8e
+START RequestId: fa4f44ae-9123-4352-8dd3-e91bf40f170c Version: $LATEST
+END RequestId: fa4f44ae-9123-4352-8dd3-e91bf40f170c
+REPORT  Init Duration: 0.03 ms	Duration: 5059.99 ms	Billed Duration: 5060 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+2026-11-26 12:36:00 127.0.0.1 - - [26/Nov/2026 12:36:00] "POST /guias HTTP/1.1" 201 -
+{"guia": "G-R-003", "hospital": null, "bolsas": [], "invocacaoNesteAmbiente": 1}
+HTTP 201 | 6.845618s

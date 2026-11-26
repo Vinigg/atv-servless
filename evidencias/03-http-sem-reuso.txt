@@ -1,0 +1,49 @@
+> sam local start-api --skip-pull-image
+No current session found, using default AWS::AccountId
+Mounting GerarGuiaFunction at http://127.0.0.1:3000/guias [POST]
+You can now browse to the above endpoints to invoke your functions. You do not need to restart/reload SAM CLI while working on your functions, changes will be reflected instantly/automatically. If you used sam build before running local commands, you will need to re-run sam build for the changes to be picked up. You only need to restart SAM CLI if you update your AWS SAM template
+2026-11-26 12:35:27 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:3000
+2026-11-26 12:35:27 Press CTRL+C to quit
+> curl.exe -sS -w '\nHTTP %{http_code} | %{time_total}s\n' -X POST http://127.0.0.1:3000/guias
+  -H 'Content-Type: application/json' --data-binary '@events/pedido-http.json'
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 1f489e6d556293c68dccffcbd9d38aa389a3b6f934c20298d51ab22aed42f377
+START RequestId: 0c9beca9-7662-4fb7-ae45-4498a2043032 Version: $LATEST
+END RequestId: 0c9beca9-7662-4fb7-ae45-4498a2043032
+REPORT  Init Duration: 0.04 ms	Duration: 56.13 ms	Billed Duration: 57 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+2026-11-26 12:35:28 127.0.0.1 - - [26/Nov/2026 12:35:28] "POST /guias HTTP/1.1" 201 -
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+HTTP 201 | 1.750781s
+> curl.exe -sS -w '\nHTTP %{http_code} | %{time_total}s\n' -X POST http://127.0.0.1:3000/guias
+  -H 'Content-Type: application/json' --data-binary '@events/pedido-http.json'
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: e55ff909bbb866ce59f6c1a933390cb6efbaefa58fb4b676887e7701909611fc
+START RequestId: 0b98008b-99ba-417c-af8f-1bec05434b7b Version: $LATEST
+END RequestId: 0b98008b-99ba-417c-af8f-1bec05434b7b
+REPORT  Init Duration: 0.04 ms	Duration: 57.14 ms	Billed Duration: 58 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+2026-11-26 12:35:30 127.0.0.1 - - [26/Nov/2026 12:35:30] "POST /guias HTTP/1.1" 201 -
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+HTTP 201 | 1.745626s
+> curl.exe -sS -w '\nHTTP %{http_code} | %{time_total}s\n' -X POST http://127.0.0.1:3000/guias
+  -H 'Content-Type: application/json' --data-binary '@events/pedido-http.json'
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: a618c4132025573dd8d3ee7fe179052c25a4c8951c64a4582853019334cf0b19
+START RequestId: 32114c25-281c-4fb6-8a7f-2bb21090be7b Version: $LATEST
+END RequestId: 32114c25-281c-4fb6-8a7f-2bb21090be7b
+REPORT  Init Duration: 0.07 ms	Duration: 66.82 ms	Billed Duration: 67 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+2026-11-26 12:35:32 127.0.0.1 - - [26/Nov/2026 12:35:32] "POST /guias HTTP/1.1" 201 -
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+HTTP 201 | 1.714085s

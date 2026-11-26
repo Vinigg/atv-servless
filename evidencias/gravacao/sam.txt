@@ -1,0 +1,197 @@
+PS C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless>
+PS C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless> Get-Content .\events\pedido.json
+{
+  "resource": "/guias",
+  "path": "/guias",
+  "httpMethod": "POST",
+  "headers": {"Content-Type": "application/json"},
+  "requestContext": {"httpMethod": "POST", "resourcePath": "/guias"},
+  "body": "{\"requisicaoId\":\"R-001\",\"hospital\":\"H-Recife\",\"bolsas\":[\"O-NEG-0142\"]}",
+  "isBase64Encoded": false
+}
+PS C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless>
+PS C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless> 1..2 | ForEach-Object {
+>>     Write-Host "`nInvocação $_"
+>>     $tempo = Measure-Command {
+>>         sam local invoke GerarGuiaFunction -e events/pedido.json --skip-pull-image | Out-Host
+>>     }
+>>     Write-Host ('Tempo total: {0:N2} s' -f $tempo.TotalSeconds)
+>> }
+
+Invocação 1
+No current session found, using default AWS::AccountId
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as
+/var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: aa9c946b9eba63261d54e244413bcb7a3928d0444c82d724727212bdce42cda9
+START RequestId: dcc09ce9-99fa-43f9-a4e4-dbc7995eebf6 Version: $LATEST
+END RequestId: dcc09ce9-99fa-43f9-a4e4-dbc7995eebf6
+REPORT RequestId: dcc09ce9-99fa-43f9-a4e4-dbc7995eebf6  Init Duration: 0.03 ms  Duration: 62.78 ms      Billed Duration: 63 ms  Memory Size: 128 MB     Max Memory Used: 128 MB
+
+{"statusCode": 201, "headers": {"Content-Type": "application/json; charset=utf-8"}, "body": "{\"guia\": \"G-R-001\", \"hospital\": \"H-Recife\", \"bolsas\": [\"O-NEG-0142\"], \"invocacaoNesteAmbiente\": 1}"}
+Tempo total: 3,34 s
+
+Invocação 2
+No current session found, using default AWS::AccountId
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as
+/var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 83230f365d9c9029e28d9a8ce6784ff504ec5dfb45214cf6c3a8920d3009e5f1
+START RequestId: 6530099e-5fb8-4815-b03e-630b86f44239 Version: $LATEST
+END RequestId: 6530099e-5fb8-4815-b03e-630b86f44239
+REPORT RequestId: 6530099e-5fb8-4815-b03e-630b86f44239  Init Duration: 0.05 ms  Duration: 53.91 ms      Billed Duration: 54 ms  Memory Size: 128 MB     Max Memory Used: 128 MB
+
+{"statusCode": 201, "headers": {"Content-Type": "application/json; charset=utf-8"}, "body": "{\"guia\": \"G-R-001\", \"hospital\": \"H-Recife\", \"bolsas\": [\"O-NEG-0142\"], \"invocacaoNesteAmbiente\": 1}"}
+Tempo total: 3,21 s
+PS C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless> sam local start-api --skip-pull-image
+No current session found, using default AWS::AccountId
+Mounting GerarGuiaFunction at http://127.0.0.1:3000/guias [POST]
+You can now browse to the above endpoints to invoke your functions. You do not need to restart/reload SAM CLI while
+working on your functions, changes will be reflected instantly/automatically. If you used sam build before running local
+commands, you will need to re-run sam build for the changes to be picked up. You only need to restart SAM CLI if you
+update your AWS SAM template
+2026-11-26 18:27:06 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:3000
+2026-11-26 18:27:06 Press CTRL+C to quit
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as
+/var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: ab01db2387f8557f07fd3aca2a6e48114b591dcf08423e1cee8342fbd4ed82b4
+START RequestId: 8239208c-088a-402f-950f-ccce10d16fe6 Version: $LATEST
+END RequestId: 8239208c-088a-402f-950f-ccce10d16fe6
+REPORT RequestId: 8239208c-088a-402f-950f-ccce10d16fe6  Init Duration: 0.04 ms  Duration: 52.97 ms      Billed Duration: 53 ms  Memory Size: 128 MB     Max Memory Used: 128 MB
+
+2026-11-26 18:27:16 127.0.0.1 - - [26/Nov/2026 18:27:16] "POST /guias HTTP/1.1" 201 -
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as
+/var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 714adb9b3c9585fb19a89be2a71af338ed466223dd671d4b0cc32e383d5c8b0a
+START RequestId: 7c630501-3296-4f3a-82a9-4867d18b27b7 Version: $LATEST
+END RequestId: 7c630501-3296-4f3a-82a9-4867d18b27b7
+REPORT RequestId: 7c630501-3296-4f3a-82a9-4867d18b27b7  Init Duration: 0.03 ms  Duration: 52.05 ms      Billed Duration: 53 ms  Memory Size: 128 MB     Max Memory Used: 128 MB
+
+2026-11-26 18:27:18 127.0.0.1 - - [26/Nov/2026 18:27:18] "POST /guias HTTP/1.1" 201 -
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as
+/var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: b23a4be0d1fc79dcdaba3dd33e81707208fb5f4941466b9ea2a42d568a25f2ad
+START RequestId: 6eb6a630-3618-4fed-a4a1-42cdef2f66f5 Version: $LATEST
+END RequestId: 6eb6a630-3618-4fed-a4a1-42cdef2f66f5
+REPORT RequestId: 6eb6a630-3618-4fed-a4a1-42cdef2f66f5  Init Duration: 0.03 ms  Duration: 54.17 ms      Billed Duration: 55 ms  Memory Size: 128 MB     Max Memory Used: 128 MB
+
+2026-11-26 18:27:20 127.0.0.1 - - [26/Nov/2026 18:27:20] "POST /guias HTTP/1.1" 201 -
+
+Commands you can use next
+=========================
+[*] Validate SAM template: sam validate
+[*] Test Function in the Cloud: sam sync --stack-name {{stack-name}} --watch
+[*] Deploy: sam deploy --guided
+
+PS C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless> sam local start-api --warm-containers LAZY --skip-pull-image
+No current session found, using default AWS::AccountId
+Mounting GerarGuiaFunction at http://127.0.0.1:3000/guias [POST]
+You can now browse to the above endpoints to invoke your functions. You do not need to restart/reload SAM CLI while
+working on your functions, changes will be reflected instantly/automatically. If you used sam build before running local
+commands, you will need to re-run sam build for the changes to be picked up. You only need to restart SAM CLI if you
+update your AWS SAM template
+2026-11-26 18:27:36 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:3000
+2026-11-26 18:27:36 Press CTRL+C to quit
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as
+/var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 952184ce8731bb9919e1c51b77f8c42e29c1c2de1716f795f300f4874583bdaf
+START RequestId: 49e03245-b6c9-4144-b805-da2583da1401 Version: $LATEST
+END RequestId: 49e03245-b6c9-4144-b805-da2583da1401
+REPORT RequestId: 49e03245-b6c9-4144-b805-da2583da1401  Init Duration: 0.03 ms  Duration: 50.53 ms      Billed Duration: 51 ms  Memory Size: 128 MB     Max Memory Used: 128 MB
+
+2026-11-26 18:27:52 127.0.0.1 - - [26/Nov/2026 18:27:52] "POST /guias HTTP/1.1" 201 -
+Invoking app.lambda_handler (python3.12)
+Lambda function 'GerarGuiaFunction' is already running
+START RequestId: a05f2717-dcf6-4f91-9fb7-903270c8ddde Version: $LATEST
+END RequestId: a05f2717-dcf6-4f91-9fb7-903270c8ddde
+REPORT RequestId: a05f2717-dcf6-4f91-9fb7-903270c8ddde  Duration: 1.73 ms       Billed Duration: 2 ms   Memory Size: 128 MB     Max Memory Used: 128 MB
+
+2026-11-26 18:27:53 127.0.0.1 - - [26/Nov/2026 18:27:53] "POST /guias HTTP/1.1" 201 -
+Invoking app.lambda_handler (python3.12)
+Lambda function 'GerarGuiaFunction' is already running
+START RequestId: b5e6a3df-1267-4c3c-bfbc-151412a96317 Version: $LATEST
+END RequestId: b5e6a3df-1267-4c3c-bfbc-151412a96317
+REPORT RequestId: b5e6a3df-1267-4c3c-bfbc-151412a96317  Duration: 1.36 ms       Billed Duration: 2 ms   Memory Size: 128 MB     Max Memory Used: 128 MB
+
+2026-11-26 18:27:54 127.0.0.1 - - [26/Nov/2026 18:27:54] "POST /guias HTTP/1.1" 201 -
+Invoking app.lambda_handler (python3.12)
+Lambda function 'GerarGuiaFunction' is already running
+START RequestId: 3bea0944-13fc-4cf5-9fe5-30e74a90a569 Version: $LATEST
+Function 'GerarGuiaFunction' timed out after 3 seconds
+26 Nov 2026 21:28:22,439 [ERROR] (rapid) Invoke failed error=errResetReceived InvokeID=3bea0944-13fc-4cf5-9fe5-30e74a90a569
+END RequestId: 3bea0944-13fc-4cf5-9fe5-30e74a90a569
+REPORT RequestId: 3bea0944-13fc-4cf5-9fe5-30e74a90a569  Duration: 3000.00 ms    Billed Duration: 3000 ms        Memory Size: 128 MB     Max Memory Used: 128 MB
+
+Invalid lambda response received: Lambda response must be valid json
+2026-11-26 18:28:22 127.0.0.1 - - [26/Nov/2026 18:28:22] "POST /guias HTTP/1.1" 502 -
+
+Commands you can use next
+=========================
+[*] Validate SAM template: sam validate
+[*] Test Function in the Cloud: sam sync --stack-name {{stack-name}} --watch
+[*] Deploy: sam deploy --guided
+
+PS C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless> sam build --parameter-overrides TempoLimite=10
+Building codeuri: C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\funcao runtime: python3.12
+architecture: x86_64 functions: GerarGuiaFunction
+requirements.txt file not found. Continuing the build without dependencies.
+ Running PythonPipBuilder:CopySource
+
+Build Succeeded
+
+Built Artifacts  : .aws-sam\build
+Built Template   : .aws-sam\build\template.yaml
+
+Commands you can use next
+=========================
+[*] Validate SAM template: sam validate
+[*] Invoke Function: sam local invoke
+[*] Test Function in the Cloud: sam sync --stack-name {{stack-name}} --watch
+[*] Deploy: sam deploy --guided
+PS C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless> sam local start-api --parameter-overrides TempoLimite=10 --skip-pull-image
+No current session found, using default AWS::AccountId
+Mounting GerarGuiaFunction at http://127.0.0.1:3000/guias [POST]
+You can now browse to the above endpoints to invoke your functions. You do not need to restart/reload SAM CLI while
+working on your functions, changes will be reflected instantly/automatically. If you used sam build before running local
+commands, you will need to re-run sam build for the changes to be picked up. You only need to restart SAM CLI if you
+update your AWS SAM template
+2026-11-26 18:28:40 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:3000
+2026-11-26 18:28:40 Press CTRL+C to quit
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as
+/var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: e2cec8883bc1f0fc740893e2f0454d5e17e5a773d8ec505e3eb99c6872d834e1
+START RequestId: f7c561ff-d760-425a-9c1e-cb7f25a5812f Version: $LATEST
+END RequestId: f7c561ff-d760-425a-9c1e-cb7f25a5812f
+REPORT RequestId: f7c561ff-d760-425a-9c1e-cb7f25a5812f  Init Duration: 0.03 ms  Duration: 5052.94 ms    Billed Duration: 5053 ms        Memory Size: 128 MB     Max Memory Used: 128 MB
+
+2026-11-26 18:28:52 127.0.0.1 - - [26/Nov/2026 18:28:52] "POST /guias HTTP/1.1" 201 -
+
+Commands you can use next
+=========================
+[*] Validate SAM template: sam validate
+[*] Test Function in the Cloud: sam sync --stack-name {{stack-name}} --watch
+[*] Deploy: sam deploy --guided
+
+PS C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless>

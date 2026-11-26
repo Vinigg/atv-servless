@@ -1,0 +1,22 @@
+> docker info --format "{{.ServerVersion}}"
+29.9.3
+> sam --version
+SAM CLI, version 1.174.1
+> sam validate --region us-east-1
+C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\template.yaml is a valid SAM Template. This is according to basic SAM Validation, for additional validation, please run with "--lint" option
+> sam build
+Building codeuri: C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\funcao runtime: python3.12 architecture: x86_64 functions: GerarGuiaFunction
+requirements.txt file not found. Continuing the build without dependencies.
+ Running PythonPipBuilder:CopySource
+
+Build Succeeded
+
+Built Artifacts  : .aws-sam\build
+Built Template   : .aws-sam\build\template.yaml
+
+Commands you can use next
+=========================
+[*] Validate SAM template: sam validate
+[*] Invoke Function: sam local invoke
+[*] Test Function in the Cloud: sam sync --stack-name {{stack-name}} --watch
+[*] Deploy: sam deploy --guided

@@ -1,0 +1,50 @@
+name: hemovia-atv-servless
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hemovia_integracao
+      POSTGRES_USER: hemovia_integracao
+      POSTGRES_PASSWORD: ${HEMOVIA_TEST_DB_PASSWORD:?Defina a senha temporária do banco}
+    healthcheck:
+      test: [CMD, pg_isready, -U, hemovia_integracao, -d, hemovia_integracao]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    tmpfs:
+      - /var/lib/postgresql/data
+
+  osrm:
+    image: node:20-bookworm
+    command: [node, /fixture/osrm.mjs]
+    volumes:
+      - ./osrm.mjs:/fixture/osrm.mjs:ro
+
+  api:
+    image: ${HEMOVIA_TEST_IMAGE:-hemovia-api:local}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      osrm:
+        condition: service_started
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: hemovia_integracao
+      POSTGRES_USER: hemovia_integracao
+      POSTGRES_PASSWORD: ${HEMOVIA_TEST_DB_PASSWORD:?Defina a senha temporária do banco}
+      JWT_SECRET: ${HEMOVIA_TEST_JWT_SECRET:?Defina o segredo JWT temporário}
+      ADMIN_NAME: Administrador da atividade
+      ADMIN_CPF: '12345678909'
+      ADMIN_EMAIL: administrador@hemovia.test
+      ADMIN_PASSWORD: ${HEMOVIA_TEST_ADMIN_PASSWORD:?Defina a senha temporária do administrador}
+      COOKIE_SECURE: 'false'
+      ROUTING_BASE_URL: http://osrm:5000
+    ports:
+      - '127.0.0.1:18081:8080'
+    healthcheck:
+      test: [CMD, wget, -qO-, http://127.0.0.1:8080/readyz]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+

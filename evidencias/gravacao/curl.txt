@@ -1,0 +1,29 @@
+Trechos do terminal de chamadas HTTP da gravação de 26/11/2026.
+
+Sem reaproveitamento
+> 1..3 | ForEach-Object { curl.exe @chamadaGuia --data-binary '@events/pedido-http.json' }
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+HTTP 201 | 1.788349s
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+HTTP 201 | 1.736442s
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+HTTP 201 | 1.775541s
+
+Com --warm-containers LAZY
+> 1..3 | ForEach-Object { curl.exe @chamadaGuia --data-binary '@events/pedido-http.json' }
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+HTTP 201 | 1.400292s
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 2}
+HTTP 201 | 1.038382s
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 3}
+HTTP 201 | 1.034931s
+
+Pedido lento com limite de 3 s
+> curl.exe @chamadaGuia --data-binary '@events/pedido-lento.json'
+{"message":"Internal server error"}
+HTTP 502 | 4.144800s
+
+Pedido lento com limite de 10 s
+> curl.exe @chamadaGuia --data-binary '@events/pedido-lento.json'
+{"guia": "G-R-003", "hospital": null, "bolsas": [], "invocacaoNesteAmbiente": 1}
+HTTP 201 | 6.791224s

@@ -1,0 +1,65 @@
+{
+  "requisicaoCriada": {
+    "id": "0b3a78a5-c4f8-4b68-b283-7b50fab47a09",
+    "status": "PENDING"
+  },
+  "alocacao": {
+    "id": "b5a92019-c394-4ff8-a20f-13305a62cbf9",
+    "requestId": "0b3a78a5-c4f8-4b68-b283-7b50fab47a09",
+    "status": "ALLOCATED",
+    "bloodBagIds": [
+      "67f09614-b457-4dd7-8947-d48af98ee7b7",
+      "9498aa8f-50a0-446b-8c1e-6aa4f8c3cf1d"
+    ]
+  },
+  "requisicaoConsultada": {
+    "id": "0b3a78a5-c4f8-4b68-b283-7b50fab47a09",
+    "hospitalId": "9efa5f6a-6756-4ae5-89e8-c1412cef9d23",
+    "hospitalName": "Hospital Escola Recife df363e5c",
+    "bloodType": "O",
+    "rhFactor": "POSITIVE",
+    "component": "RED_BLOOD_CELLS",
+    "quantity": 2,
+    "priority": "MEDIUM",
+    "deliveryDeadline": "2026-11-27T15:52:19.495Z",
+    "status": "IN_TRANSIT",
+    "createdAt": "2026-11-26T15:52:20.414057Z",
+    "updatedAt": "2026-11-26T15:52:20.615572Z"
+  },
+  "transporteConsultado": {
+    "id": "0be84fcc-e328-4412-8d0a-14cd2434c896",
+    "allocationId": "b5a92019-c394-4ff8-a20f-13305a62cbf9",
+    "requestId": "0b3a78a5-c4f8-4b68-b283-7b50fab47a09",
+    "routeId": "5f8cbdbc-b2e2-4bc1-ab7e-ee13787e33a8",
+    "vehicleId": "c09d94e0-c682-4430-b68e-45196012df39",
+    "status": "IN_TRANSIT",
+    "startedAt": "2026-11-26T15:52:20.611070Z",
+    "completedAt": null,
+    "hospitalId": "9efa5f6a-6756-4ae5-89e8-c1412cef9d23",
+    "bloodCenterId": "e6c75f95-7c65-4b07-9d64-afb0da8c3847"
+  },
+  "bolsasConsultadas": [
+    "67f09614-b457-4dd7-8947-d48af98ee7b7",
+    "9498aa8f-50a0-446b-8c1e-6aa4f8c3cf1d"
+  ],
+  "requisicaoSam": {
+    "requisicaoId": "0b3a78a5-c4f8-4b68-b283-7b50fab47a09",
+    "hospital": "Hospital Escola Recife df363e5c",
+    "bolsas": [
+      "67f09614-b457-4dd7-8947-d48af98ee7b7",
+      "9498aa8f-50a0-446b-8c1e-6aa4f8c3cf1d"
+    ]
+  },
+  "respostaSam": {
+    "status": 201,
+    "guia": {
+      "guia": "G-0b3a78a5-c4f8-4b68-b283-7b50fab47a09",
+      "hospital": "Hospital Escola Recife df363e5c",
+      "bolsas": [
+        "67f09614-b457-4dd7-8947-d48af98ee7b7",
+        "9498aa8f-50a0-446b-8c1e-6aa4f8c3cf1d"
+      ],
+      "invocacaoNesteAmbiente": 1
+    }
+  }
+}

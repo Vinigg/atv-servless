@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Guia de transporte do Hemovia para a atividade de Serverless
+
+Parameters:
+  TempoLimite:
+    Type: Number
+    Default: 3
+    AllowedValues: [3, 10]
+    Description: Limite de execucao em segundos para os dois cenarios do experimento
+
+Globals:
+  Function:
+    Runtime: python3.12
+    MemorySize: 128
+    Timeout: !Ref TempoLimite
+
+Resources:
+  GerarGuiaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: funcao/
+      Handler: app.lambda_handler
+      Events:
+        GerarGuia:
+          Type: Api
+          Properties:
+            Path: /guias
+            Method: post
+

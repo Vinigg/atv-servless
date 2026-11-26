@@ -1,0 +1,28 @@
+Invocação 1
+> sam local invoke GerarGuiaFunction -e events/pedido.json --skip-pull-image
+No current session found, using default AWS::AccountId
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 054f71122005403cf4461f87fe33c5ad7fb426621fbf88e906bc2e1e1beea340
+START RequestId: a5ed9f61-a65b-483d-9cdf-252a29035a56 Version: $LATEST
+END RequestId: a5ed9f61-a65b-483d-9cdf-252a29035a56
+REPORT  Init Duration: 0.03 ms	Duration: 63.33 ms	Billed Duration: 64 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+{"statusCode": 201, "headers": {"Content-Type": "application/json; charset=utf-8"}, "body": "{\"guia\": \"G-R-001\", \"hospital\": \"H-Recife\", \"bolsas\": [\"O-NEG-0142\"], \"invocacaoNesteAmbiente\": 1}"}
+Tempo total: 3.45 s
+Invocação 2
+> sam local invoke GerarGuiaFunction -e events/pedido.json --skip-pull-image
+No current session found, using default AWS::AccountId
+Invoking app.lambda_handler (python3.12)
+Requested to skip pulling images ...
+
+Mounting C:\Users\Vinicius\Documents\Estudos\Projetos\Hemovia\atv-servless\.aws-sam\build\GerarGuiaFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 9536a9831ad8c7b578367d12576c78274309e72bfd4271fc5bb3d63209ea8630
+START RequestId: 175ad000-245f-4f07-902a-38833f314798 Version: $LATEST
+END RequestId: 175ad000-245f-4f07-902a-38833f314798
+REPORT  Init Duration: 0.03 ms	Duration: 60.29 ms	Billed Duration: 61 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+{"statusCode": 201, "headers": {"Content-Type": "application/json; charset=utf-8"}, "body": "{\"guia\": \"G-R-001\", \"hospital\": \"H-Recife\", \"bolsas\": [\"O-NEG-0142\"], \"invocacaoNesteAmbiente\": 1}"}
+Tempo total: 3.50 s

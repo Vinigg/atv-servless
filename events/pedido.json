@@ -1,0 +1,9 @@
+{
+  "resource": "/guias",
+  "path": "/guias",
+  "httpMethod": "POST",
+  "headers": {"Content-Type": "application/json"},
+  "requestContext": {"httpMethod": "POST", "resourcePath": "/guias"},
+  "body": "{\"requisicaoId\":\"R-001\",\"hospital\":\"H-Recife\",\"bolsas\":[\"O-NEG-0142\"]}",
+  "isBase64Encoded": false
+}
