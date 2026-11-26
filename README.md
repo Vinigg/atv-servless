@@ -129,33 +129,39 @@ No primeiro terminal, execute `node integracao/testar.mjs`. O teste imprime os s
 
 ### 1. Por que a primeira invocação pode demorar mais? O que acontece na fase Init?
 
-Um *cold start* acontece quando a chamada precisa de um ambiente novo. Na fase `Init`, o Lambda inicializa o runtime, as extensões configuradas e o código executado fora do handler, como imports e o valor inicial do contador. Na gravação, a primeira invocação levou 3,34 s no total e a segunda levou 3,21 s. Os IDs dos contêineres mostram que ambas usaram ambientes novos. O tempo total também inclui a preparação e a execução do comando pelo SAM e pelo Docker. O reaproveitamento apareceu nas chamadas HTTP com `LAZY`, em que a primeira levou 1,400 s e as seguintes cerca de 1,04 s. [Ciclo de vida do ambiente Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html).
+Na minha gravação, a primeira chamada levou 3,34 s e a segunda levou 3,21 s. Quando a função recebe uma chamada em um ambiente novo, ela passa pelo *cold start*. Na fase `Init`, o Lambda inicia o Python, carrega o módulo da função e executa o código que está fora do handler. No meu código, é aí que os imports são feitos e o contador recebe zero.
+
+O detalhe que me ajudou a interpretar os tempos foi o ID do contêiner. Ele mudou entre as duas chamadas, então as duas passaram pela inicialização. O PowerShell mediu o comando inteiro, incluindo o trabalho do SAM e do Docker. Só por esses tempos, não dá para apontar a causa exata da diferença de 0,13 s. [Ciclo de vida do Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html)
 
 ### 2. O que mostrou `invocacaoNesteAmbiente`?
 
-Sem contêineres quentes, cada chamada começa com o contador em 1. Com `LAZY`, chamadas sequenciais no mesmo contêiner produzem 1, 2 e 3. A variável global vive apenas enquanto aquele processo é reaproveitado. Novos ambientes e reinicializações voltam a zero. Dados de negócio, como o número oficial de uma guia, precisam de armazenamento persistente quando devem sobreviver a invocações. [Reutilização com SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-start-api.html).
+Enviei o mesmo pedido três vezes por HTTP. Sem `--warm-containers`, o resultado foi `1, 1, 1`. Cada contêiner começou com o contador em zero e somou um ao atender a chamada. Depois, com `--warm-containers LAZY`, vi `1, 2, 3`, porque as três chamadas usaram o mesmo contêiner. Por isso eu usaria essa variável para observar o teste. Para guardar algo como a quantidade de guias emitidas pelo Hemovia, eu usaria o banco de dados, já que outro contêiner começaria sua própria contagem. [Reutilização de contêineres no SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-start-api.html)
 
 ### 3. O que aconteceu com `demorar = true`? Qual é o máximo de execução?
 
-A espera de 5 s ultrapassou o limite de 3 s, o SAM encerrou a invocação e a API respondeu HTTP 502. Com 10 s, a mesma função terminou e devolveu a guia com HTTP 201. Em 19/11/2026, a AWS ampliou o teto das funções de eventos sob demanda de 900 s (15 min) para 1.800 s (30 min). Para um trabalho maior, é possível dividir em etapas menores disparadas por uma fila ou coordená-las com Step Functions. Um trabalho contínuo pode rodar em um serviço de contêineres. [Anúncio da AWS](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-30-minute-ondemand-event-functions/).
+Com `demorar = true`, a função espera 5 segundos antes de devolver a guia. No primeiro teste, o limite era de 3 segundos. O SAM interrompeu a execução e o `curl` mostrou HTTP 502. Aumentei o limite para 10 segundos e enviei o mesmo pedido. Dessa vez recebi HTTP 201 e a guia `G-R-003`.
+
+Para uma função de eventos sob demanda como essa, o máximo é de **30 minutos por execução**. A AWS aumentou o limite de 15 para 30 minutos em 19/11/2026. Se eu precisasse gerar milhares de guias em um processo que ultrapassasse esse tempo, dividiria os pedidos em lotes e colocaria cada lote em uma fila para ser processado em uma execução mais curta. [Anúncio da AWS](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-30-minute-ondemand-event-functions/)
 
 ### 4. Quanto custa um milhão de execuções a 128 MB e 100 ms?
 
-Usando as tarifas fornecidas na aula para `us-east-1`, antes da faixa gratuita e considerando apenas Lambda:
+Pelos preços da aula para `us-east-1`, cheguei a **aproximadamente US$ 0,41** por um milhão de execuções do Lambda, antes de aplicar a faixa gratuita. Para chegar ao total, converti a memória para GB e o tempo para segundos. Depois somei o custo de execução ao valor cobrado pelas requisições.
 
 | Passo | Cálculo |
 | --- | --- |
 | Memória em GB | 128 ÷ 1.024 = 0,125 GB |
 | Tempo em segundos | 100 ÷ 1.000 = 0,1 s |
 | Consumo por execução | 0,125 × 0,1 = 0,0125 GB-s |
-| Consumo de 1.000.000 de execuções | 12.500 GB-s |
+| Consumo de 1.000.000 de execuções | 1.000.000 × 0,0125 = 12.500 GB-s |
 | Preço de computação | 12.500 × US$ 0,0000166667 = US$ 0,20833375 |
 | Preço de requisições | US$ 0,20 |
 | **Total** | **US$ 0,40833375 ≈ US$ 0,41** |
 
 ### 5. Onde isso faz sentido no Rota Vital?
 
-A função se encaixa na emissão da guia quando o Hemovia já conhece a requisição, o hospital e as bolsas destinadas ao transporte. É uma transformação curta de um conjunto de dados já definido. A reserva de bolsas exige consistência entre estoque, requisição e alocação, por isso faz sentido mantê-la na transação do backend. O acompanhamento contínuo de um veículo também precisa de outro desenho. Uma Lambda pode processar cada evento de telemetria em separado, com o histórico mantido em armazenamento externo.
+Eu usaria essa função para emitir a guia logo depois que o Hemovia registra a saída do transporte. Nesse ponto, o sistema já sabe qual hospital fez o pedido e quais bolsas estão no veículo. No teste de integração, o script consultou esses dados na API e chamou a função. A guia voltou com o mesmo hospital e as mesmas duas bolsas do transporte.
+
+Eu deixaria a reserva das bolsas no backend, dentro de uma transação no PostgreSQL. Se dois hospitais pedirem a última bolsa disponível ao mesmo tempo, o sistema precisa garantir que só um deles consiga reservá-la. Essa decisão depende do estoque atualizado e precisa ficar registrada junto com a alocação.
 
 ## Uso de IA
 
